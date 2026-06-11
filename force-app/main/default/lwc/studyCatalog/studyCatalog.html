@@ -1,0 +1,35 @@
+<template>
+    <div class="catalog-shell">
+        <div class="catalog-hero">
+            <div class="catalog-hero-text">
+                <h1>Active Clinical Studies</h1>
+                <p>Eligibility criteria for every active ProSciento study. Edit thresholds in Setup → Custom Metadata Types.</p>
+            </div>
+        </div>
+
+        <template lwc:if={error}>
+            <div class="slds-box slds-theme_error">Failed to load studies: {error}</div>
+        </template>
+
+        <div class="study-grid">
+            <template for:each={studies} for:item="s">
+                <article key={s.studyCode} class="study-card">
+                    <div class="study-card-header">
+                        <span class={s.badgeClass}>{s.studyCode}</span>
+                        <h3>{s.studyName}</h3>
+                    </div>
+                    <dl class="study-criteria">
+                        <div class="criterion"><dt>Age</dt><dd>{s.ageRange}</dd></div>
+                        <div class="criterion"><dt>BMI</dt><dd>{s.bmiRange}</dd></div>
+                        <div class="criterion"><dt>HbA1c</dt><dd>{s.hba1cRange}</dd></div>
+                        <div class="criterion"><dt>Max distance</dt><dd>{s.maxDistanceMiles} mi</dd></div>
+                        <div class="criterion"><dt>Exclusion rules</dt><dd>{s.ruleCount}</dd></div>
+                    </dl>
+                    <template lwc:if={s.notes}>
+                        <p class="study-notes">{s.notes}</p>
+                    </template>
+                </article>
+            </template>
+        </div>
+    </div>
+</template>

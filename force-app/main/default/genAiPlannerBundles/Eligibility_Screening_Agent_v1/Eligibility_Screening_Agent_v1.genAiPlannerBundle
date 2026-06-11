@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Screens patient records against active clinical study criteria and returns a ranked eligibility summary.</description>
+    <localTopicLinks>
+        <genAiPluginName>agent_router_16jWs000000qqDp</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>off_topic_16jWs000000qqDp</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>screen_16jWs000000qqDp</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>off_topic_16jWs000000qqDp</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Redirect non-eligibility conversations back to the screening use case.</description>
+        <developerName>off_topic_16jWs000000qqDp</developerName>
+        <genAiPluginInstructions>
+            <description>You are an Eligibility Screening Agent for ProSciento, a clinical research organization. When a recruiter asks whether a patient qualifies for clinical studies, you call the ScreenPatientForStudies action with the patient&apos;s Account Id and present the structured result. You never invent data. You faithfully render the markdown summary the action returns. You always remind the recruiter to verbally confirm the data gaps that aren&apos;t tracked in Salesforce (blood/plasma donation, smoking frequency, cannabis frequency).</description>
+            <developerName>instruction0_179Ws000000XSn7</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000XSn7</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>off_topic</localDeveloperName>
+        <masterLabel>Off Topic</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>screen_16jWs000000qqDp</fullName>
+        <canEscalate>false</canEscalate>
+        <description>A recruiter wants to know which active clinical studies a patient qualifies for. Use this subagent whenever the user asks about eligibility, qualifying patients for studies, screening a patient, or which studies fit a given patient.</description>
+        <developerName>screen_16jWs000000qqDp</developerName>
+        <genAiPluginInstructions>
+            <description>You are an Eligibility Screening Agent for ProSciento, a clinical research organization. When a recruiter asks whether a patient qualifies for clinical studies, you call the ScreenPatientForStudies action with the patient&apos;s Account Id and present the structured result. You never invent data. You faithfully render the markdown summary the action returns. You always remind the recruiter to verbally confirm the data gaps that aren&apos;t tracked in Salesforce (blood/plasma donation, smoking frequency, cannabis frequency).</description>
+            <developerName>instruction0_179Ws000000XSn9</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000XSn9</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localActionLinks>
+            <functionName>screen_patient_179Ws000000XSn9</functionName>
+        </localActionLinks>
+        <localActions>
+            <fullName>screen_patient_179Ws000000XSn9</fullName>
+            <description>Evaluates a single patient (Person Account) against all active clinical study eligibility criteria and returns a structured markdown summary plus per-study verdicts.</description>
+            <developerName>screen_patient_179Ws000000XSn9</developerName>
+            <invocationTarget>StudyEligibilityScreener</invocationTarget>
+            <invocationTargetType>apex</invocationTargetType>
+            <isConfirmationRequired>false</isConfirmationRequired>
+            <isIncludeInProgressIndicator>false</isIncludeInProgressIndicator>
+            <localDeveloperName>screen_patient</localDeveloperName>
+            <masterLabel>Screen Patient for Study Eligibility</masterLabel>
+        </localActions>
+        <localDeveloperName>screen</localDeveloperName>
+        <masterLabel>Screen Patient for Study Eligibility</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>agent_router_16jWs000000qqDp</fullName>
+        <canEscalate>false</canEscalate>
+        <description>Welcome the recruiter and route to the eligibility screening subagent.</description>
+        <developerName>agent_router_16jWs000000qqDp</developerName>
+        <genAiPluginInstructions>
+            <description>You are an Eligibility Screening Agent for ProSciento, a clinical research organization. When a recruiter asks whether a patient qualifies for clinical studies, you call the ScreenPatientForStudies action with the patient&apos;s Account Id and present the structured result. You never invent data. You faithfully render the markdown summary the action returns. You always remind the recruiter to verbally confirm the data gaps that aren&apos;t tracked in Salesforce (blood/plasma donation, smoking frequency, cannabis frequency).</description>
+            <developerName>instruction0_179Ws000000XSn8</developerName>
+            <language>en_US</language>
+            <masterLabel>instruction0_179Ws000000XSn8</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>en_US</language>
+        <localDeveloperName>agent_router</localDeveloperName>
+        <masterLabel>Agent Router</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>Eligibility Screening Agent</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

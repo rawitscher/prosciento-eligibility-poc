@@ -1,0 +1,14 @@
+{
+  "required" : [ "patientId" ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "patientId" : {
+      "title" : "Patient Account Id",
+      "description" : "Salesforce Account Id (15- or 18-character) of the Person Account patient to screen.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

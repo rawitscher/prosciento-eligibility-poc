@@ -1,0 +1,170 @@
+<template>
+    <div class="screening-shell">
+        <!-- Hero header / CTA -->
+        <div class="hero">
+            <div class="hero-content">
+                <div class="hero-icon">
+                    <lightning-icon icon-name="standard:einstein" alternative-text="Einstein" size="medium"></lightning-icon>
+                </div>
+                <div class="hero-text">
+                    <h2 class="hero-title">AI Eligibility Screening</h2>
+                    <p class="hero-subtitle">
+                        Instantly evaluate this patient against every active clinical study and its exclusion criteria.
+                    </p>
+                </div>
+                <div class="hero-action">
+                    <lightning-button
+                        variant="brand"
+                        label={buttonLabel}
+                        icon-name={buttonIcon}
+                        icon-position="left"
+                        onclick={handleScreen}
+                        disabled={isLoading}
+                        class="hero-cta">
+                    </lightning-button>
+                </div>
+            </div>
+            <template lwc:if={isLoading}>
+                <div class="loading-bar">
+                    <lightning-progress-bar size="large" variant="circular"></lightning-progress-bar>
+                </div>
+            </template>
+        </div>
+
+        <!-- Error state -->
+        <template lwc:if={errorMessage}>
+            <div class="error-state slds-box slds-theme_error slds-m-top_small">
+                <lightning-icon icon-name="utility:error" size="small" variant="inverse"></lightning-icon>
+                &nbsp;<strong>Screening failed:</strong> {errorMessage}
+            </div>
+        </template>
+
+        <!-- Results -->
+        <template lwc:if={hasResults}>
+            <!-- Best-match banner -->
+            <template lwc:if={bestMatch}>
+                <div class="best-match-banner">
+                    <lightning-icon icon-name="utility:favorite" size="small" variant="inverse" class="trophy-icon"></lightning-icon>
+                    <span class="best-match-text">
+                        Best match: <strong>{bestMatch.studyName}</strong> — {bestMatch.matchScore}% fit
+                    </span>
+                    <span class="best-match-status">{bestMatch.status}</span>
+                </div>
+            </template>
+
+            <!-- Summary strip -->
+            <div class="summary-strip">
+                <div class="summary-pill summary-eligible">
+                    <span class="pill-number">{summaryHeader.eligible}</span>
+                    <span class="pill-label">Likely Eligible</span>
+                </div>
+                <div class="summary-pill summary-verify">
+                    <span class="pill-number">{summaryHeader.verify}</span>
+                    <span class="pill-label">Needs Verification</span>
+                </div>
+                <div class="summary-pill summary-disq">
+                    <span class="pill-number">{summaryHeader.disq}</span>
+                    <span class="pill-label">Disqualified</span>
+                </div>
+                <div class="summary-meta">
+                    Screened {patientName} against {summaryHeader.total} active studies
+                </div>
+            </div>
+
+            <!-- Verdict cards -->
+            <div class="verdicts-grid">
+                <template for:each={verdicts} for:item="v">
+                    <div key={v._key} class={v.statusClass}>
+                        <div class="verdict-header">
+                            <div class="verdict-title-row">
+                                <lightning-icon icon-name={v.statusIconName} size="small" class="verdict-icon"></lightning-icon>
+                                <h3 class="verdict-title">{v.studyName}</h3>
+                            </div>
+                            <span class="verdict-status">{v.status}</span>
+                        </div>
+                        <div class="verdict-score">
+                            <span class="score-text">{v.scoreText}</span>
+                            <div class={v.scoreBarClass}>
+                                <template for:each={v.scoreBar} for:item="seg">
+                                    <span key={seg.key} class={seg.segClass}></span>
+                                </template>
+                            </div>
+                        </div>
+                        <div class="verdict-scorecard">
+                            <span class="sc-item sc-pass">{v.passCount} passed</span>
+                            <span class="sc-item sc-warn">{v.warnCount} to verify</span>
+                            <span class="sc-item sc-disq">{v.disqCount} blockers</span>
+                        </div>
+                        <div class="verdict-body">
+                            <template lwc:if={v.hasDisqualifiers}>
+                                <div class="verdict-section verdict-section-error">
+                                    <div class="section-label">Disqualifiers</div>
+                                    <ul class="reason-list">
+                                        <template for:each={v.disqualifiers} for:item="d">
+                                            <li key={d} class="reason-item reason-error">
+                                                <lightning-icon icon-name="utility:close" size="xx-small" alternative-text="Disqualifier"></lightning-icon>
+                                                <span>{d}</span>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+                            <template lwc:if={v.hasWarnings}>
+                                <div class="verdict-section verdict-section-warn">
+                                    <div class="section-label">Recruiter Verification</div>
+                                    <ul class="reason-list">
+                                        <template for:each={v.warnings} for:item="w">
+                                            <li key={w} class="reason-item reason-warn">
+                                                <lightning-icon icon-name="utility:warning" size="xx-small" alternative-text="Warning"></lightning-icon>
+                                                <span>{w}</span>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+                            <template lwc:if={v.hasPasses}>
+                                <div class="verdict-section verdict-section-pass">
+                                    <div class="section-label">Criteria Met</div>
+                                    <ul class="reason-list">
+                                        <template for:each={v.passes} for:item="p">
+                                            <li key={p} class="reason-item reason-pass">
+                                                <lightning-icon icon-name="utility:check" size="xx-small" alternative-text="Pass"></lightning-icon>
+                                                <span>{p}</span>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Data gaps footer -->
+            <div class="data-gaps">
+                <div class="data-gaps-header">
+                    <lightning-icon icon-name="utility:info_alt" size="small"></lightning-icon>
+                    <h4>Data Gaps — Confirm verbally with the patient</h4>
+                </div>
+                <ul class="data-gaps-list">
+                    <template for:each={dataGaps} for:item="g">
+                        <li key={g}>{g}</li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+
+        <!-- Empty state -->
+        <template lwc:if={hasRun}>
+            <!-- handled above -->
+        </template>
+        <template lwc:elseif={isLoading}>
+            <!-- spinner inside hero -->
+        </template>
+        <template lwc:else>
+            <div class="empty-state">
+                <p>Click <strong>Screen for Eligibility</strong> to evaluate this patient against active clinical studies.</p>
+            </div>
+        </template>
+    </div>
+</template>

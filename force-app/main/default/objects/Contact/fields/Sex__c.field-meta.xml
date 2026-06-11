@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sex__c</fullName>
+    <label>Sex (Biological)</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Male</fullName>
+                <label>Male</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Female</fullName>
+                <label>Female</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Intersex</fullName>
+                <label>Intersex</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Unknown</fullName>
+                <label>Unknown</label>
+                <default>false</default>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

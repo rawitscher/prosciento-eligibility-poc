@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Study_Type__c</fullName>
+    <label>Study Type</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Phase 1</fullName>
+                <label>Phase 1</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Phase 2</fullName>
+                <label>Phase 2</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Phase 3</fullName>
+                <label>Phase 3</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Observational</fullName>
+                <label>Observational</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Screening</fullName>
+                <label>Screening</label>
+                <default>false</default>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

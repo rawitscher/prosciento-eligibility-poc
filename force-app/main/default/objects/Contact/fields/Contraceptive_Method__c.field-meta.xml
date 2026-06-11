@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contraceptive_Method__c</fullName>
+    <label>Contraceptive Method</label>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <label>None</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Hormonal</fullName>
+                <label>Hormonal</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>IUD</fullName>
+                <label>IUD</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Barrier</fullName>
+                <label>Barrier</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Sterilization</fullName>
+                <label>Sterilization</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Abstinence</fullName>
+                <label>Abstinence</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Unknown</fullName>
+                <label>Unknown</label>
+                <default>false</default>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

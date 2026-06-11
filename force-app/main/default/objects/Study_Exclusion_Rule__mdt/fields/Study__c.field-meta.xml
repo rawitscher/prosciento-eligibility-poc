@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Study__c</fullName>
+    <label>Study</label>
+    <type>MetadataRelationship</type>
+    <referenceTo>Study__mdt</referenceTo>
+    <relationshipLabel>Exclusion Rules</relationshipLabel>
+    <relationshipName>Exclusion_Rules</relationshipName>
+</CustomField>

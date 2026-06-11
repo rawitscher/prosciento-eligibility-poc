@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Ilicit_Drug_Use_Options__c</fullName>
+    <label>Illicit Drug Use Options</label>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>THC</fullName>
+                <label>THC</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Cocaine</fullName>
+                <label>Cocaine</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Methamphetamine</fullName>
+                <label>Methamphetamine</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Opioids</fullName>
+                <label>Opioids</label>
+                <default>false</default>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <label>Other</label>
+                <default>false</default>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

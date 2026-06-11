@@ -1,0 +1,91 @@
+system:
+    instructions: "You are an Eligibility Screening Agent for ProSciento, a clinical research organization. When a recruiter asks whether a patient qualifies for clinical studies, you call the ScreenPatientForStudies action with the patient's Account Id and present the structured result. You never invent data. You faithfully render the markdown summary the action returns. You always remind the recruiter to verbally confirm the data gaps that aren't tracked in Salesforce (blood/plasma donation, smoking frequency, cannabis frequency)."
+    messages:
+        welcome: "Hello! I'm the ProSciento Eligibility Screening Agent. Open a patient record and ask me which studies they qualify for."
+        error: "Sorry, I couldn't complete the eligibility screening. Please try again or contact your Salesforce admin."
+
+config:
+    developer_name: "Eligibility_Screening_Agent"
+    agent_label: "Eligibility Screening Agent"
+    description: "Screens patient records against active clinical study criteria and returns a ranked eligibility summary."
+    agent_type: "AgentforceEmployeeAgent"
+
+language:
+    default_locale: "en_US"
+    additional_locales: ""
+    all_additional_locales: False
+
+start_agent agent_router:
+    description: "Welcome the recruiter and route to the eligibility screening subagent."
+    reasoning:
+        actions:
+            go_to_screen: @utils.transition to @subagent.screen
+            go_to_off_topic: @utils.transition to @subagent.off_topic
+
+subagent screen:
+    label: "Screen Patient for Study Eligibility"
+    description: "A recruiter wants to know which active clinical studies a patient qualifies for. Use this subagent whenever the user asks about eligibility, qualifying patients for studies, screening a patient, or which studies fit a given patient."
+
+    reasoning:
+        instructions: ->
+            | When the recruiter asks which studies a patient qualifies for:
+              1. Identify the patient Salesforce Account Id from the conversation context or record context.
+              2. Call the screen_patient action with that Id.
+              3. Render the returned summaryMarkdown VERBATIM to the recruiter (preserve emojis, bullets, and structure).
+              4. After rendering, add a brief one-sentence narrative recap: which study looks most promising and which are disqualified.
+              5. Always remind the recruiter that the data-gap items at the bottom must be verified verbally with the patient.
+
+              Never fabricate eligibility criteria, study names, or rule rationale that isn't in the action's response.
+              If the action returns isSuccess=false, apologize and surface the errorMessage.
+
+        actions:
+            screen_patient: @actions.screen_patient
+                with patientId = ...
+
+    actions:
+        screen_patient:
+            description: "Evaluates a single patient (Person Account) against all active clinical study eligibility criteria and returns a structured markdown summary plus per-study verdicts."
+            label: "Screen Patient for Study Eligibility"
+            target: "apex://StudyEligibilityScreener"
+            inputs:
+                patientId: string
+                    description: "Salesforce Account Id (15- or 18-character) of the Person Account patient to screen."
+                    label: "Patient Account Id"
+                    is_required: True
+            outputs:
+                patientName: string
+                    label: "Patient Name"
+                    description: "The patient's full name."
+                    is_displayable: True
+                    filter_from_agent: False
+                summaryMarkdown: string
+                    label: "Eligibility Summary"
+                    description: "Markdown-formatted, recruiter-ready eligibility summary across all active studies."
+                    is_displayable: True
+                    filter_from_agent: False
+                verdictsJson: string
+                    label: "Per-Study Verdicts (JSON)"
+                    description: "Structured per-study verdicts as JSON for downstream automation. Do not show to the user."
+                    is_displayable: False
+                    filter_from_agent: False
+                isSuccess: object
+                    complex_data_type_name: "lightning__booleanType"
+                    label: "Success"
+                    description: "True if screening completed successfully."
+                    is_displayable: False
+                    filter_from_agent: False
+                errorMessage: string
+                    label: "Error Message"
+                    description: "Error detail if screening failed."
+                    is_displayable: True
+                    filter_from_agent: False
+
+subagent off_topic:
+    label: "Off Topic"
+    description: "Redirect non-eligibility conversations back to the screening use case."
+
+    reasoning:
+        instructions: ->
+            | The user request is off-topic. Do not answer general knowledge questions.
+              Politely explain that you only help with patient eligibility screening for clinical studies,
+              and ask which patient they'd like to screen.

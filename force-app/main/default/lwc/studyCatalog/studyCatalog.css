@@ -1,0 +1,83 @@
+:host {
+    --prosciento-blue: #007cba;
+    --prosciento-purple: #7a00df;
+    --prosciento-deep-purple: #330968;
+    --prosciento-cyan: #31cdcf;
+}
+.catalog-shell { padding: 0; }
+.catalog-hero {
+    background: linear-gradient(135deg, var(--prosciento-deep-purple) 0%, var(--prosciento-blue) 70%, var(--prosciento-cyan) 100%);
+    color: #ffffff;
+    padding: 2rem 2.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.catalog-hero h1 { margin: 0; font-size: 1.875rem; font-weight: 700; }
+.catalog-hero p { margin: 0.5rem 0 0; opacity: 0.92; font-size: 0.9375rem; }
+
+.study-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+}
+.study-card {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e9ee;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.study-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.study-card-header h3 {
+    margin: 0.5rem 0 1rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #181818;
+}
+.study-badge {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: #f0f2f5;
+    color: #5a5a5a;
+}
+.badge-terns { background: #e6f4ff; color: #005a87; }
+.badge-mbx { background: #f9f6ff; color: #7a00df; }
+.badge-regen { background: #ecfdf5; color: #2e844a; }
+
+.study-criteria {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+    margin: 0;
+}
+.criterion dt {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5a5a5a;
+    margin-bottom: 0.125rem;
+}
+.criterion dd {
+    margin: 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #181818;
+}
+.study-notes {
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid #f0f2f5;
+    font-size: 0.8125rem;
+    color: #5a5a5a;
+    line-height: 1.5;
+}
